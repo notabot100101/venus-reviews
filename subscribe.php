@@ -41,8 +41,10 @@ if (!is_file($configPath)) {
 }
 $cfg = require $configPath;
 
-$email = trim($_POST['email'] ?? '');
-$honeypot = trim($_POST['website'] ?? '');   // hidden field: humans leave it empty
+// Array-shaped fields (email[]=x) count as empty instead of ending in a 500.
+$field = static fn(string $k): string => is_string($_POST[$k] ?? null) ? trim($_POST[$k]) : '';
+$email = $field('email');
+$honeypot = $field('website');   // hidden field: humans leave it empty
 if ($honeypot !== '') {                      // bot: pretend success, store/send nothing
   echo json_encode(['ok' => true]);
   exit;
@@ -87,7 +89,7 @@ if (!$allowSend('email|' . $email, 3, 86400)) {
 }
 
 // Arrival channel for attribution; sanitised again here in case of a direct POST.
-$source = preg_replace('/[^A-Za-z0-9 ._\/-]/', '', trim($_POST['source'] ?? ''));
+$source = preg_replace('/[^A-Za-z0-9 ._\/-]/', '', $field('source'));
 $source = substr($source, 0, 80);
 
 // --- signed, stateless confirmation token: HMAC over email|source|issued_ts|signup_ip ---

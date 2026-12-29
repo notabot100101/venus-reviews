@@ -56,16 +56,36 @@ function send_welcome(array $cfg, string $email): void {
   } catch (\Throwable $e) { /* best-effort: never block confirmation */ }
 }
 
+/**
+ * True only the first time a confirmation link is used, so a second click (or a mail scanner that
+ * opens the link before the reader does) does not send the welcome mail again. A new signup gets a
+ * new link and so a new welcome. Only a hash of the link's signature is kept, next to the signup
+ * limits outside the webroot, and it is deleted once the link has expired. Fails open.
+ */
+function first_confirmation(string $mac): bool {
+  $dir = dirname(__DIR__) . '/.trade-signup-limits';
+  if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) { return true; }
+  foreach (glob($dir . '/welcomed-*') ?: [] as $old) {
+    if ((int) @filemtime($old) < time() - 691200) { @unlink($old); }   // 8 days, link lives 7
+  }
+  $file = $dir . '/welcomed-' . hash('sha256', $mac);
+  $fh = @fopen($file, 'x');             // atomic: only one of two parallel clicks can create it
+  if ($fh === false) { return !is_file($file); }
+  fclose($fh);
+  return true;
+}
+
 if (!is_file($configPath)) {
   page('Nicht verfügbar', '<h1>Momentan nicht verfügbar</h1><p>Bitte versuchen Sie es später erneut.</p>', 503);
 }
 $cfg = require $configPath;
 
-$email  = strtolower(trim($_GET['e'] ?? ''));
-$source = (string) ($_GET['s'] ?? '');
-$issued = (string) ($_GET['t'] ?? '');
-$sigIp  = (string) ($_GET['i'] ?? '');
-$mac    = (string) ($_GET['k'] ?? '');
+$param = static fn(string $k): string => is_string($_GET[$k] ?? null) ? $_GET[$k] : '';
+$email  = strtolower(trim($param('e')));
+$source = $param('s');
+$issued = $param('t');
+$sigIp  = $param('i');
+$mac    = $param('k');
 
 $bad = static function () {
   page('Link ungültig',
@@ -128,7 +148,7 @@ $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 curl_close($ch);
 
 if ($status === 201 || $status === 204) {
-  send_welcome($cfg, $email);   // best-effort "hello" with one-click unsubscribe
+  if (first_confirmation($mac)) send_welcome($cfg, $email);   // best-effort "hello" with one-click unsubscribe
   header('Location: ' . $cfg['redirect'], true, 302);
   exit;
 }

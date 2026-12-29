@@ -33,8 +33,9 @@ if (!is_file($configPath)) {
 }
 $cfg = require $configPath;
 
-$email = strtolower(trim($_GET['e'] ?? ''));
-$mac   = (string) ($_GET['k'] ?? '');
+$param = static fn(string $k): string => is_string($_GET[$k] ?? null) ? $_GET[$k] : '';
+$email = strtolower(trim($param('e')));
+$mac   = $param('k');
 
 $fail = static function (bool $isPost): void {
   if ($isPost) { http_response_code(400); exit; }
