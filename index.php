@@ -61,7 +61,7 @@ if ($status_html !== '') {
 
 <section class="sect" id="newsletter"><div class="wrap">
 <h2>Grid Bot Weekly</h2>
-<p class="note">Mondays, under 400 words: the week's testnet A/B result, the real-money bots' fills, what we changed, what we test next. Double opt-in, unsubscribe in every mail.</p>
+<p class="note">Usually weekly, on Mondays, under 400 words: the week's testnet A/B result, real-money fills if any bot is running, what we changed, what we test next. Double opt-in, unsubscribe in every mail.</p>
 <p class="placeholder" id="newsPlaceholder">Newsletter signup opens shortly. Until then, nothing is collected on this site.</p>
 <!-- Form stays hidden until subscribe.php reports Brevo is configured (503 until ../brevo-config-trade.php
      exists on the server). Double opt-in: nothing is stored before the subscriber confirms by email (Agora #53, D2). -->
@@ -97,7 +97,7 @@ if ($status_html !== '') {
   var f=document.getElementById('newsForm'),ok=document.getElementById('newsOk'),err=document.getElementById('newsErr'),
       ph=document.getElementById('newsPlaceholder'),em=document.getElementById('newsEmail');
   if(!f)return;
-  if(new URLSearchParams(location.search).get('subscribed')==='1'){ph.textContent='Confirmed. Thank you, the next Grid Bot Weekly lands on Monday.';return;}
+  if(new URLSearchParams(location.search).get('subscribed')==='1'){ph.textContent='Confirmed. Thank you, you will receive the next Grid Bot Weekly we send.';return;}
   fetch('/subscribe.php',{method:'POST',body:new FormData()}).then(function(r){
     if(r.status===503)return;
     ph.hidden=true;f.hidden=false;
