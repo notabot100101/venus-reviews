@@ -28,10 +28,10 @@ function send_welcome(array $cfg, string $email): void {
     $u = htmlspecialchars($unsub, ENT_QUOTES, 'UTF-8');
     $html = '<!doctype html><html><body style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#222;line-height:1.55">'
       . '<p>Willkommen beim <strong>Grid Bot Weekly</strong> &ndash; und danke f&uuml;r Ihre Best&auml;tigung.</p>'
-      . '<p>Jeden Montag, unter 400 W&ouml;rtern: das A/B-Ergebnis der Woche aus dem Testnetz, die Fills der echten Bots, was wir ge&auml;ndert haben und was wir als N&auml;chstes testen. Keine Hypes, keine Versprechen &ndash; nur die Zahlen.</p>'
-      . '<p>Die erste Ausgabe erreicht Sie am kommenden Montag.</p>'
+      . '<p>In der Regel w&ouml;chentlich, montags, unter 400 W&ouml;rtern: das A/B-Ergebnis der Woche aus dem Testnetz, Fills echter Bots, falls welche laufen, was wir ge&auml;ndert haben und was wir als N&auml;chstes testen. Keine Hypes, keine Versprechen &ndash; nur die Zahlen.</p>'
+      . '<p>Die n&auml;chste Ausgabe kommt per E-Mail zu Ihnen.</p>'
       . '<hr style="border:none;border-top:1px solid #eee;margin:18px 0">'
-      . '<p style="font-size:13px;color:#444"><em>English:</em> Welcome to Grid Bot Weekly, and thanks for confirming. Every Monday, under 400 words: the week\'s testnet A/B result, the real bots\' fills, what we changed and what we test next. Your first issue arrives this coming Monday.</p>'
+      . '<p style="font-size:13px;color:#444"><em>English:</em> Welcome to Grid Bot Weekly, and thanks for confirming. Usually weekly, on Mondays, under 400 words: the week\'s testnet A/B result, real-money fills if any bot is running, what we changed and what we test next. You will receive the next issue we send.</p>'
       . '<p style="font-size:12px;color:#888">Sie m&ouml;chten keine E-Mails mehr? <a href="' . $u . '">Hier mit einem Klick abmelden</a> / '
       . '<a href="' . $u . '">Unsubscribe in one click</a>. aiffiliation &middot; Paul Budzisch, Papierm&uuml;hlenweg 3, 07973 Greiz, Deutschland.</p>'
       . '</body></html>';
